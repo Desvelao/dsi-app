@@ -42,8 +42,8 @@ tracked `app.properties`, then the default in `app/build.gradle.kts`.
 |---|---|
 | `APP_NAME` | `DSI` |
 | `APP_NAME_CONTACTS` / `APP_NAME_SOCIAL` | `DSI Contacts` / `DSI Social` (the launcher name of each flavor; default `<APP_NAME> Contacts` / `<APP_NAME> Social`) |
-| `APP_ID` | `app.example.dsi_app` |
-| `APP_URL` | `https://example.com` |
+| `APP_ID` | `io.github.desvelao.dsi` (each flavor appends `.contacts` / `.social`) |
+| `APP_URL` | `https://github.com/Desvelao/dsi-app` |
 | `APP_VERSION_NAME` / `APP_VERSION_CODE` | not set (the release workflow sets them; defaults `0.1.0` / `1`) |
 
 ```bash

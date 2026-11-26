@@ -14,6 +14,7 @@ workflow publishes the matching section as the GitHub Release notes.
 - Tapping a post opens it in full inside the app, with its formatting, images and clickable links, and an "Open link" button to read it on the original site. Posts whose signature fails show only the signed plain text.
 
 ### Changed
+- The apps have new application ids (ending in `.contacts` and `.social`), so they install beside earlier test builds and do not take over their data.
 - Each app now has its own name: Contacts and Social no longer both show the same name on the launcher.
 - New launcher icons: a "DS" wordmark with a lime accent for Contacts, and the same mark in orange with broadcast arcs for Social, so the two apps are easy to tell apart.
 - New installs refresh cards and feeds only on Wi-Fi (an unmetered network) and keep no card history by default; both can be changed in Settings.

@@ -1,0 +1,71 @@
+# DSI
+
+Native Android app (Kotlin, Jetpack Compose, Material 3). Everything builds inside Docker; nothing but Docker
+(and `make`) is needed on the host.
+
+## Commands
+
+```bash
+make image      # build the dev image (once, and after Dockerfile changes)
+make check      # unit tests and lint (Contacts and Social)
+make debug      # debug APKs of both flavors, copied to dist/<app-name>-<yyyymmdd-hhmm>.apk
+make install    # install on a device/emulator
+make release    # signed APK and AAB (needs signing, see below)
+make help       # every target
+```
+
+Without `make`: `docker compose run --rm dev ./gradlew :core:dsi:test testContactsDebugUnitTest testSocialDebugUnitTest lint lintSocialDebug`.
+CI runs the same targets with `RUN=` (no Docker wrapper).
+
+## App parameters
+
+The name, id and URL are build parameters. Precedence: `-P` Gradle property, then environment variable, then the
+tracked `app.properties`, then the default in `app/build.gradle.kts`.
+
+| Parameter | `app.properties` |
+|---|---|
+| `APP_NAME` | `DSI` |
+| `APP_NAME_CONTACTS` / `APP_NAME_SOCIAL` | `DSI Contacts` / `DSI Social` (the launcher name of each flavor; default `<APP_NAME> Contacts` / `<APP_NAME> Social`) |
+| `APP_ID` | `app.example.dsi_app` |
+| `APP_URL` | `https://example.com` |
+| `APP_VERSION_NAME` / `APP_VERSION_CODE` | not set (the release workflow sets them; defaults `0.1.0` / `1`) |
+
+```bash
+APP_NAME="My App" APP_ID=com.example.myapp make debug
+```
+
+## Release signing
+
+Create a keystore inside the container (kept out of git) and `keystore.properties`:
+
+```bash
+docker compose run --rm dev bash -c '
+  PW=$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9 | head -c 24)
+  keytool -genkeypair -keystore release.jks -alias release -keyalg RSA -keysize 4096 -validity 10000 \
+    -dname "CN=Release" -storepass "$PW" -keypass "$PW"
+  printf "storeFile=release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n" "$PW" "$PW" > keystore.properties'
+```
+
+Or pass `SIGNING_KEYSTORE`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD` as environment
+variables. A release build without signing details fails on purpose. Back up the keystore: losing it means you
+cannot update an installed app.
+
+## Releases
+
+`.github/workflows/release.yml` tests, signs and builds the app on GitHub and publishes a GitHub Release.
+
+1. Add repository secrets: `SIGNING_KEYSTORE_BASE64` (`base64 -w0 release.jks`), `SIGNING_STORE_PASSWORD`,
+   `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
+2. Move the `Unreleased` entries in `CHANGELOG.md` under a new `## [x.y.z] - date` heading.
+3. Tag and push: `git tag v1.2.3 && git push origin v1.2.3`. Pre-release tags (`v1.2.3-rc.1`, `-beta.N`, `-alpha.N`)
+   create a GitHub pre-release.
+
+Release tags use `versionCode = major*10000 + minor*100 + patch` and `versionName` `1.2.3+<sha>`.
+
+Manual (`workflow_dispatch`) dev builds use the GitHub run number as `versionCode` and `versionName` `x.y.z-dev+<sha>`.
+Their codes are not comparable with release codes (a run number can be equal to or higher than a release's), so
+uninstall a dev build before installing a release, and do not expect Android to upgrade one into the other.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

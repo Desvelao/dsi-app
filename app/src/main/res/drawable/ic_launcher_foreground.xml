@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contacts launcher icon: "DS" letters drawn as strokes (no font dependency) and an "I" whose dot is the accent.
+     Everything sits inside the adaptive-icon safe zone. The Social flavor overrides this file. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M31,44 V62 H36 A9,9 0 0 0 36,44 Z"
+        android:strokeColor="#FFF2F4EF"
+        android:strokeWidth="4.5"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M65,47.5 C63,44 54,44 54,49 C54,54.5 65,53 65,58.5 C65,63.5 55,64 53.5,60.5"
+        android:strokeColor="#FFF2F4EF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#FFB4E33D"
+        android:pathData="M72,46 h5.5 v17 h-5.5 z M74.75,39 m-3.6,0 a3.6,3.6 0 1 1 7.2,0 a3.6,3.6 0 1 1 -7.2,0" />
+</vector>

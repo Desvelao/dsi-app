@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="provider_fake">Demostración local (compilaciones de depuración)</string>
+    <string name="field_fake_name">Nombre del sitio</string>
+</resources>

@@ -1,10 +1,10 @@
 # Implementation report
 
-Status of `PLAN.md` after iteration #3 (2026-11-18). Iteration #1 delivered phases 0–3 (Contacts flavor); #2 phases 4–7 (Social flavor and polish); #3 the unified publishing model, on-device feed building, posts as files, WebDAV and the identity key backup.
+Status of the original design after iteration #3 (2026-11-18). Iteration #1 delivered phases 0–3 (Contacts flavor); #2 phases 4–7 (Social flavor and polish); #3 the unified publishing model, on-device feed building, posts as files, WebDAV and the identity key backup.
 
 ## Scope of the iterations
 
-| Iteration | PLAN.md phases | Result |
+| Iteration | Design phases | Result |
 | --- | --- | --- |
 | #1 | 0 Foundations, 1 DSI core, 2 Contacts storage and viewing, 3 Contacts refresh and editing | Done, tested on the emulator |
 | #2 | 4 Feeds, 5 Publish framework, 6 GitHub Pages provider, 7 Polish | Done except the items under "Not done"; GitHub could not be exercised for real |
@@ -45,7 +45,7 @@ Status of `PLAN.md` after iteration #3 (2026-11-18). Iteration #1 delivered phas
 - The export folder wrote `following.opml.xml` (the system appended an extension for the XML MIME type); files are now renamed to the exact name and OPML uses a MIME type with no extension.
 - A failed sync was invisible; each connection now shows its result.
 
-### Deviations from PLAN.md and from the iteration plan
+### Deviations from the original design and from the iteration plan
 - **No 24-word recovery phrase.** I dropped it on your decision (BIP-39 not wanted for now); the backup is the encrypted file and QR only.
 - **`GIT_HOST` cannot build connections or following on the host** yet (the template workflow builds only the feed), so GitHub offers phone-built or not published for those two. `LOCAL_FOLDER` offers all three; a host-built product there only receives the raw inputs.
 - **"Restore from feed"** exists but is lossy (plain-text bodies) and was not run on the emulator.
@@ -143,7 +143,7 @@ Both flavors were built as minified (R8) release APKs and AABs and collected in 
 
 **Not run in the release build:** fetching and verifying a signed feed (needs an HTTPS host; my test host is plain HTTP, which release builds refuse), the GitHub provider, notifications, publishing. The Contacts release APK was built but not installed. R8 can break reflection-based code only at runtime, so treat these paths as unverified in release until tested with an HTTPS source.
 
-## Deviations from PLAN.md
+## Deviations from the original design
 
 - **One Android module.** Only `:core:dsi` is a separate Gradle module. Social-only code is a flavor source set (`src/social/`), which keeps it out of the Contacts APK without extra modules.
 - **No Hilt `AccountComponent`**: the active account comes from `AccountRegistry`; `DatabaseProvider` opens one Room database per account.
@@ -166,7 +166,7 @@ Both flavors were built as minified (R8) release APKs and AABs and collected in 
 ## Things to know
 
 - The first account of the iteration-#1 test was named "work" although "Personal" was typed; the cause is unexplained and needs a fresh install to recheck.
-- `PLAN.md` has no example of a `REVKEY` or `DATE` value. An unquoted `DATE=2026-02-21T00:00:00Z` is invalid vCard (the colons); the app writes it quoted. Check against real `dsi-cli` output.
+- The original design has no example of a `REVKEY` or `DATE` value. An unquoted `DATE=2026-02-21T00:00:00Z` is invalid vCard (the colons); the app writes it quoted. Check against real `dsi-cli` output.
 - Debug builds allow plain HTTP to `10.0.2.2` (host of an emulator); release builds never allow cleartext.
 - Each flavor install has its own data and its own identity key: a folder shared between the Contacts and the Social install will contain keys that only one of them can sign with.
 - WorkManager will not run a periodic job before its period, even when forced with `cmd jobscheduler run`; use a settings change (which re-enqueues) to trigger a run when testing.

@@ -33,7 +33,7 @@ class TimelineViewModel @Inject constructor(
 ) : ViewModel() {
     val active: StateFlow<Account?> = registry.active.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** Posts loaded so far; "Load more" raises it (lazy loading, PLAN.md resilience rule). */
+    /** Posts loaded so far; "Load more" raises it (lazy loading, resilience rule). */
     val limit = MutableStateFlow(PAGE)
     val signedOnly = MutableStateFlow(false)
     val language = MutableStateFlow<String?>(null)

@@ -32,7 +32,7 @@ data class RemoteFile(val sha: String, val bytes: ByteArray)
 data class WorkflowRun(val running: Boolean, val success: Boolean, val finishedAt: Long?)
 
 /**
- * The few GitHub REST calls the Pages provider needs (PLAN.md, "Provider operations mapped to API calls").
+ * The few GitHub REST calls the Pages provider needs.
  * The token is sent only to [baseUrl]; nothing here logs request bodies.
  */
 class GitHubApi(private val client: OkHttpClient, private val token: String, private val baseUrl: String = "https://api.github.com") {

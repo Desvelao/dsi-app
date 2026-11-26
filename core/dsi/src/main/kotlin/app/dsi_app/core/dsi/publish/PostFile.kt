@@ -21,8 +21,8 @@ data class PostContent(
 )
 
 /**
- * The Markdown file the app writes into `feeds/` of a dsi-publish-template-github-pages repository
- * (PLAN.md, "Post file the app writes"): YAML front matter followed by the body.
+ * The Markdown file the app writes into `feeds/` of a dsi-publish-template-github-pages repository:
+ * YAML front matter followed by the body.
  */
 object PostFile {
     /** The template substitutes this itself when it builds the feed. */

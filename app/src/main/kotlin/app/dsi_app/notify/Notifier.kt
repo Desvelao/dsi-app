@@ -18,7 +18,7 @@ import javax.inject.Singleton
 /** Something worth telling the user after a background refresh. [key] keeps one notification per subject. */
 data class AppNotice(val key: String, val text: String)
 
-/** Posts notices titled with the account's name and coloured with its colour (PLAN.md, background work). */
+/** Posts notices titled with the account's name and coloured with its colour. */
 @Singleton
 class Notifier @Inject constructor(@ApplicationContext private val context: Context, private val settings: SettingsRepository) {
     private val manager get() = context.getSystemService(NotificationManager::class.java)

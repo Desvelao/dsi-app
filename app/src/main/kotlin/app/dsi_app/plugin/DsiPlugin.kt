@@ -15,7 +15,7 @@ data class ProfileSection(val id: String, val content: @Composable (nav: NavHost
 data class AccountSetting(val id: String, val content: @Composable (accountId: String) -> Unit)
 
 /**
- * Compile-time plugin contract (PLAN.md, Architecture). Plugins are bound `@IntoSet` in Hilt, so the shell never
+ * Compile-time plugin contract. Plugins are bound `@IntoSet` in Hilt, so the shell never
  * references a feature directly: a flavor is the set of plugins it links.
  */
 interface DsiPlugin {

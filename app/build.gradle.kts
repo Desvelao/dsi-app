@@ -53,7 +53,7 @@ android {
 
     flavorDimensions += "edition"
     productFlavors {
-        // Contacts: the DSI address book. Social: Contacts plus feeds and publishing (phases 4+ of PLAN.md).
+        // Contacts: the DSI address book. Social: Contacts plus feeds and publishing.
         // Each flavor has its own launcher name: APP_NAME_<EDITION>, else "<APP_NAME> <Edition>".
         create("contacts") {
             dimension = "edition"; applicationIdSuffix = ".contacts"

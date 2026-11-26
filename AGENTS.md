@@ -5,9 +5,9 @@ Guidance for AI coding agents working in this repository. `README.md` is for hum
 ## What this is
 
 A native Android app (Kotlin, Jetpack Compose, Material 3): a DSI address book (Contacts flavor) that grows into a
-feeds/publishing client (Social flavor). `PLAN.md` is the design; phases 0-7 and the unified publishing model are implemented (see `Implementation.md`
+feeds/publishing client (Social flavor). Phases 0-7 and the unified publishing model are implemented (see `Implementation.md`
 for what is verified and what is not).
-Android code lives in one `:app` module organised by package (not separate Gradle modules as PLAN.md sketches).
+Android code lives in one `:app` module organised by package (not separate Gradle modules).
 
 ## Hard constraints (do not break)
 

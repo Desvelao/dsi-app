@@ -155,7 +155,7 @@ class ContactsService @Inject constructor(
             }
         }
 
-    /** Conditional GET, identity check, key diff, history copy, write and reindex (PLAN.md refresh flow). */
+    /** Conditional GET, identity check, key diff, history copy, write and reindex. */
     suspend fun refresh(a: Account, path: String): RefreshOutcome = withContext(Dispatchers.IO) {
         val row = dao(a).byFile(path) ?: return@withContext RefreshOutcome.UNREACHABLE
         val url = row.sourceUrl ?: return@withContext RefreshOutcome.UNCHANGED

@@ -1,6 +1,6 @@
 package app.dsi_app.core.dsi.publish
 
-/** The few cases a connection can be (PLAN: generalized provider configuration). */
+/** The few cases a connection can be. */
 enum class ProviderKind { GIT_HOST, FILE_HOST, LOCAL_FOLDER }
 
 /** Where a product is built: on this device, on the receiving host, or not published. */

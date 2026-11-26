@@ -26,7 +26,7 @@ import javax.inject.Singleton
 
 /**
  * Fetches the `X-FEED` URLs of every contact, verifies item signatures against the owning card and stores the
- * result. One failing feed only marks that feed (PLAN.md resilience rule); a signature verdict is cached in the row.
+ * result. One failing feed only marks that feed (resilience rule); a signature verdict is cached in the row.
  */
 @Singleton
 class FeedService @Inject constructor(

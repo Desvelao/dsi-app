@@ -20,8 +20,8 @@ Android code lives in one `:app` module organised by package (not separate Gradl
 4. Do not commit secrets: `release.jks` and `keystore.properties` are git-ignored. Check `git status` before
    committing, and never `git add -A` blindly.
 5. **Changelog.** Every user-visible change adds a line under `[Unreleased]` in `CHANGELOG.md`. CI
-   (`.github/workflows/release.yml`) builds on GitHub's runner, not in Docker; the Docker-only rule is about the
-   user's host. When a release is tagged, its entries move from `[Unreleased]` to a `## [x.y.z] - date` heading
+   (`.github/workflows/ci.yml` on pushes to `main` and pull requests, `release.yml` on version tags) builds on
+   GitHub's runner, not in Docker; the Docker-only rule is about the user's host. When a release is tagged, its entries move from `[Unreleased]` to a `## [x.y.z] - date` heading
    and `[Unreleased]` starts empty.
 
 ## Commands
@@ -34,8 +34,8 @@ make install    # needs a device/emulator
 make release    # needs signing (README)
 ```
 
-`RUN` defaults to the Docker wrapper; CI calls `make check RUN=` and `make release RUN=` so both use the same
-Gradle commands. Keep the Makefile and the workflow in sync. Because of the flavors, Gradle task names carry the
+`RUN` defaults to the Docker wrapper; CI calls `make check RUN=`, `make debug RUN=` and `make release RUN=` so
+all use the same Gradle commands. Keep the Makefile and both workflows in sync. Because of the flavors, Gradle task names carry the
 flavor (`assembleContactsDebug`, `testContactsDebugUnitTest`).
 
 A change is done when tests pass, `lint` reports **0 errors**, and the release build still builds. Do not chain

@@ -52,6 +52,10 @@ cannot update an installed app.
 
 ## Releases
 
+`.github/workflows/ci.yml` runs `make check` and `make debug` on every push to `main` and every pull request, and
+uploads both debug APKs as a workflow artifact (kept 14 days). They are signed with a throwaway debug key, so
+uninstall any other build before installing one.
+
 `.github/workflows/release.yml` tests, signs and builds the app on GitHub and publishes a GitHub Release.
 
 1. Add repository secrets: `SIGNING_KEYSTORE_BASE64` (`base64 -w0 release.jks`), `SIGNING_STORE_PASSWORD`,
@@ -65,6 +69,28 @@ Release tags use `versionCode = major*10000 + minor*100 + patch` and `versionNam
 Manual (`workflow_dispatch`) dev builds use the GitHub run number as `versionCode` and `versionName` `x.y.z-dev+<sha>`.
 Their codes are not comparable with release codes (a run number can be equal to or higher than a release's), so
 uninstall a dev build before installing a release, and do not expect Android to upgrade one into the other.
+
+## Download and verify
+
+Each release on the repository's Releases page has, for both flavors (`contacts` and `social`), the APK (to
+install), the AAB and the R8 mapping file, plus a `SHA256SUMS` file with the SHA-256 of all of them.
+
+```bash
+# Download the checksums, then an APK they list (replace contacts with social for the other app):
+BASE=https://github.com/<owner>/<repo>/releases/download/v1.2.3
+curl -fLO "$BASE/SHA256SUMS"
+APK=$(awk '/-contacts-.*\.apk$/ {print $2}' SHA256SUMS)
+curl -fLO "$BASE/$APK"
+
+# 1. Check the file was not corrupted or replaced:
+sha256sum --check --ignore-missing SHA256SUMS      # prints "<file>.apk: OK"
+
+# 2. Check who signed it (apksigner is in the Android SDK build-tools):
+apksigner verify --print-certs "$APK" | grep 'SHA-256 digest'
+```
+
+Step 1 only proves the APK matches `SHA256SUMS` from the same release. For step 2, the digest must be the same as
+in the releases you already trust: Android refuses to update an installed app with an APK signed by a different key.
 
 ## License
 

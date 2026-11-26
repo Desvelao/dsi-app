@@ -3,6 +3,22 @@
 Native Android app (Kotlin, Jetpack Compose, Material 3). Everything builds inside Docker; nothing but Docker
 (and `make`) is needed on the host.
 
+## Screenshots
+
+### Contacts
+
+| Contact list | Contact profile | Identity |
+| --- | --- | --- |
+| <img src="docs/screenshots/contacts-list.png" width="240" alt="Contacts: list of three contacts with search and filters"> | <img src="docs/screenshots/contacts-profile.png" width="240" alt="Contacts: a contact's profile with email, phone, keys and feeds"> | <img src="docs/screenshots/contacts-identity.png" width="240" alt="Contacts: own identity card with matching key, QR sharing and key backup"> |
+
+### Social
+
+| Timeline | Composer | My feed |
+| --- | --- | --- |
+| <img src="docs/screenshots/social-timeline.png" width="240" alt="Social: timeline of posts from followed contacts, with filters"> | <img src="docs/screenshots/social-composer.png" width="240" alt="Social: writing a new post in Markdown"> | <img src="docs/screenshots/social-my-feed.png" width="240" alt="Social: publishing status of the demo provider and a published post"> |
+
+More in [docs/screenshots.md](docs/screenshots.md).
+
 ## Commands
 
 ```bash

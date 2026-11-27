@@ -29,7 +29,7 @@ Android code lives in one `:app` module organised by package (not separate Gradl
 ```bash
 make image      # once, and after Dockerfile changes
 make check      # the standard check: unit tests of core and both flavors, lint of both flavors
-make debug      # debug APK
+make dev        # debug APKs of both flavors (dev-contacts / dev-social for one) in dist/<app-name>-<version>-<yyyymmddhhmm>.apk (versionName `<version>-YYYYMMDDHHmm`, versionCode `yyMMddHH`)
 make install    # needs a device/emulator
 make release    # needs signing (README)
 ```

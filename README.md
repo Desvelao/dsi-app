@@ -24,7 +24,7 @@ More in [docs/screenshots.md](docs/screenshots.md).
 ```bash
 make image      # build the dev image (once, and after Dockerfile changes)
 make check      # unit tests and lint (Contacts and Social)
-make debug      # debug APKs of both flavors, copied to dist/<app-name>-<yyyymmdd-hhmm>.apk
+make dev        # debug APKs of both flavors (dev-contacts / dev-social for one) in dist/<app-name>-<version>-<yyyymmddhhmm>.apk (versionName `<version>-YYYYMMDDHHmm`, versionCode `yyMMddHH`)
 make install    # install on a device/emulator
 make release    # signed APK and AAB (needs signing, see below)
 make help       # every target
@@ -47,7 +47,7 @@ tracked `app.properties`, then the default in `app/build.gradle.kts`.
 | `APP_VERSION_NAME` / `APP_VERSION_CODE` | not set (the release workflow sets them; defaults `0.1.0` / `1`) |
 
 ```bash
-APP_NAME="My App" APP_ID=com.example.myapp make debug
+APP_NAME="My App" APP_ID=com.example.myapp make dev
 ```
 
 ## Release signing

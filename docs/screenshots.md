@@ -26,7 +26,7 @@ Debug builds on an emulator (1080 x 2400, light theme, English). All people, add
 
 ## Retaking them
 
-1. Build with `make debug` and install both APKs from `dist/`:
+1. Build with `make dev` and install both APKs from `dist/`:
    `docker compose run --rm dev adb install -r dist/<file>.apk`.
 2. Give each app its own account folder with fictional cards only (`contacts/<name>.vcf`, `example.org` addresses).
    Timeline posts need cards whose `X-FEED` points to a feed the emulator can reach; debug builds allow plain HTTP
